@@ -39,3 +39,4 @@ button { font-family: inherit; cursor: pointer; border: none; }
 .offer-bar strong { color: #b00020; font-weight: 800; }
 .offer-tag { background: #b00020; color: #fff; padding: 2px 12px; border-radius: 999px; font-size: .95rem; animation: pulse 1.6s infinite; }
 @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+.hint { color: var(--muted); margin: -8px 0 14px; }

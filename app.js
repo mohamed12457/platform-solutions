@@ -5,6 +5,7 @@ const LABELS = {
   grade: { first: "الصف الأول الثانوي", second: "الصف الثاني الثانوي" },
   track: { bac: "بكالوريا" },
   lang: { python: "بايثون Python", js: "جافا سكريبت JavaScript" },
+  offer: { yes: "أيوه (هجيب 3 من صحابي)", no: "لا" },
 };
 const $ = (id) => document.getElementById(id);
 
@@ -35,26 +36,34 @@ function render() {
   $("langNum").textContent = needsTrack ? "3" : "2";
   if ($("step-lang").hidden) delete state.lang;
 
-  const done = state.grade && state.lang && (!needsTrack || state.track);
+  $("step-offer").hidden = !state.lang;
+  $("offerNum").textContent = needsTrack ? "4" : "3";
+  if ($("step-offer").hidden) delete state.offer;
+
+  const done = state.lang && state.offer;
   $("summary").hidden = !done;
   if (!done) return;
 
   const rows = [["الصف", LABELS.grade[state.grade]]];
   if (needsTrack) rows.push(["النظام", LABELS.track[state.track]]);
   rows.push(["اللغة", LABELS.lang[state.lang]]);
+  rows.push(["عرض الصحاب", LABELS.offer[state.offer]]);
 
   $("summaryList").innerHTML = rows.map(([k, v]) => `<li><span>${k}</span><strong>${v}</strong></li>`).join("");
 
   const deal = DISCOUNTS[[state.grade, state.track, state.lang].filter(Boolean).join("-")];
   const price = deal ? deal.price : BASE_PRICE;
-  $("price").innerHTML = deal
+  const free = state.offer === "yes";
+  $("price").innerHTML = free
+    ? `<span class="sale">عرض الصحاب</span> السعر: <del>${price} ج.م</del> <strong>مجانًا</strong>`
+    : deal
     ? `<span class="sale">خصم!</span> السعر: <del>${deal.old} ج.م</del> <strong>${price} ج.م</strong>`
     : `السعر: <strong>${price} ج.م</strong>`;
 
   const msg = [
     "السلام عليكم، عايز أطلب حل المنصة:",
     ...rows.map(([k, v]) => `${k}: ${v}`),
-    `السعر: ${price} ج.م`,
+    free ? "السعر: مجانًا بعرض الصحاب (هجيب 3 من صحابي)" : `السعر: ${price} ج.م`,
   ].join("\n");
   $("whatsappBtn").href = `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
 }
