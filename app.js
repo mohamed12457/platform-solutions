@@ -85,4 +85,36 @@ $("resetBtn").addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
+function syncGallery() {
+  const open = location.hash === "#guarantees";
+  $("guarantees").hidden = !open;
+  document.body.classList.toggle("no-scroll", open);
+  if (!open) $("guarantees").querySelector("video").pause();
+}
+window.addEventListener("hashchange", syncGallery);
+window.addEventListener("popstate", syncGallery);
+$("closeGallery").addEventListener("click", (e) => {
+  e.preventDefault();
+  if (history.state?.fromSite) history.back();
+  else { history.replaceState(null, "", location.pathname + location.search); syncGallery(); }
+});
+document.querySelector(".btn-guarantee").addEventListener("click", (e) => {
+  e.preventDefault();
+  history.pushState({ fromSite: true }, "", "#guarantees");
+  syncGallery();
+});
+$("galleryOrder").addEventListener("click", (e) => {
+  e.preventDefault();
+  $("closeGallery").click();
+  setTimeout(() => $("summary").scrollIntoView({ behavior: "smooth", block: "center" }), 150);
+});
+$("guarantees").addEventListener("click", (e) => {
+  if (e.target.matches(".gallery-grid img")) {
+    $("lightbox").querySelector("img").src = e.target.src;
+    $("lightbox").hidden = false;
+  }
+});
+$("lightbox").addEventListener("click", () => ($("lightbox").hidden = true));
+
 render();
+syncGallery();
