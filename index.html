@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متجري</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <div class="container header-inner">
+    <a href="#" class="logo">🛍️ متجري</a>
+    <nav class="nav">
+      <a href="#products">المنتجات</a>
+      <a href="#about">عن المتجر</a>
+      <a href="#contact">تواصل معنا</a>
+    </nav>
+    <button class="cart-btn" id="openCart">🛒 السلة <span id="cartCount">0</span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>كل اللي محتاجه في مكان واحد</h1>
+    <p>منتجات بجودة عالية وأسعار مناسبة، وتوصيل لحد باب البيت.</p>
+    <a href="#products" class="btn btn-primary">تسوق دلوقتي</a>
+  </div>
+</section>
+
+<section id="products" class="container section">
+  <h2>المنتجات</h2>
+  <div class="toolbar">
+    <input type="search" id="search" placeholder="ابحث عن منتج...">
+    <div class="filters" id="filters"></div>
+  </div>
+  <div class="grid" id="productGrid"></div>
+  <p class="empty" id="noResults" hidden>مفيش منتجات مطابقة للبحث.</p>
+</section>
+
+<section id="about" class="about">
+  <div class="container features">
+    <div class="feature"><span>🚚</span><h3>توصيل سريع</h3><p>خلال 2-4 أيام لكل المحافظات</p></div>
+    <div class="feature"><span>💵</span><h3>الدفع عند الاستلام</h3><p>ادفع لما الطلب يوصلك</p></div>
+    <div class="feature"><span>🔄</span><h3>استرجاع سهل</h3><p>خلال 14 يوم من الاستلام</p></div>
+  </div>
+</section>
+
+<footer id="contact" class="footer">
+  <div class="container">
+    <p>📞 01000000000 &nbsp;|&nbsp; ✉️ info@mystore.com</p>
+    <p>© <span id="year"></span> متجري - جميع الحقوق محفوظة</p>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h3>سلة المشتريات</h3>
+    <button class="icon-btn" id="closeCart">✕</button>
+  </div>
+  <div class="drawer-body" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="total-row"><span>الإجمالي:</span><strong id="cartTotal">0 ج.م</strong></div>
+    <button class="btn btn-primary full" id="checkoutBtn">إتمام الطلب</button>
+  </div>
+</aside>
+
+<div class="modal" id="checkoutModal" hidden>
+  <form class="modal-box" id="checkoutForm">
+    <button type="button" class="icon-btn close-modal" id="closeCheckout">✕</button>
+    <h3>بيانات التوصيل</h3>
+    <label>الاسم بالكامل<input name="name" required></label>
+    <label>رقم الموبايل<input name="phone" type="tel" pattern="01[0-9]{9}" title="رقم موبايل مصري من 11 رقم" required></label>
+    <label>المحافظة<input name="city" required></label>
+    <label>العنوان بالتفصيل<textarea name="address" rows="2" required></textarea></label>
+    <div class="total-row"><span>الإجمالي (شامل التوصيل 50 ج.م):</span><strong id="checkoutTotal"></strong></div>
+    <button class="btn btn-primary full" type="submit">تأكيد الطلب</button>
+  </form>
+</div>
+
+<div class="modal" id="successModal" hidden>
+  <div class="modal-box center">
+    <div class="big">✅</div>
+    <h3>تم استلام طلبك بنجاح!</h3>
+    <p id="orderMsg"></p>
+    <button class="btn btn-primary" id="closeSuccess">متابعة التسوق</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="products.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
