@@ -1,13 +1,15 @@
 const PHONE = "201040127611";
-const PRICE = 30;
+const BASE_PRICE = 30;
+const DISCOUNTS = { "second-bac-js": { old: 50, price: 40 } };
 const LABELS = {
   grade: { first: "الصف الأول الثانوي", second: "الصف الثاني الثانوي" },
-  track: { bac: "بكالوريا", general: "عام" },
+  track: { bac: "بكالوريا" },
   lang: { python: "بايثون Python", js: "جافا سكريبت JavaScript" },
 };
 const $ = (id) => document.getElementById(id);
 
 let state = JSON.parse(localStorage.getItem("order") || "{}");
+if (state.track && !LABELS.track[state.track]) delete state.track;
 
 function save() {
   localStorage.setItem("order", JSON.stringify(state));
@@ -17,6 +19,12 @@ function save() {
 function render() {
   const needsTrack = state.grade === "second";
   if (!needsTrack) delete state.track;
+
+  document.querySelectorAll(".option[data-grades]").forEach((b) => {
+    const allowed = b.dataset.grades.split(" ").includes(state.grade);
+    b.hidden = !allowed;
+    if (!allowed && state[b.dataset.field] === b.dataset.value) delete state[b.dataset.field];
+  });
 
   document.querySelectorAll(".option").forEach((b) => {
     b.classList.toggle("selected", state[b.dataset.field] === b.dataset.value);
@@ -37,10 +45,16 @@ function render() {
 
   $("summaryList").innerHTML = rows.map(([k, v]) => `<li><span>${k}</span><strong>${v}</strong></li>`).join("");
 
+  const deal = DISCOUNTS[[state.grade, state.track, state.lang].filter(Boolean).join("-")];
+  const price = deal ? deal.price : BASE_PRICE;
+  $("price").innerHTML = deal
+    ? `<span class="sale">خصم!</span> السعر: <del>${deal.old} ج.م</del> <strong>${price} ج.م</strong>`
+    : `السعر: <strong>${price} ج.م</strong>`;
+
   const msg = [
     "السلام عليكم، عايز أطلب حل المنصة:",
     ...rows.map(([k, v]) => `${k}: ${v}`),
-    `السعر: ${PRICE} ج.م`,
+    `السعر: ${price} ج.م`,
   ].join("\n");
   $("whatsappBtn").href = `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
 }
