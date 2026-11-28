@@ -35,3 +35,7 @@ button { font-family: inherit; cursor: pointer; border: none; }
 .option[hidden] { display: none; }
 .price del { color: var(--muted); font-size: 1.1rem; margin-inline: 6px; }
 .sale { background: #e63946; color: #fff; font-size: .9rem; font-weight: 800; padding: 2px 10px; border-radius: 999px; margin-inline-end: 6px; vertical-align: middle; }
+.offer-bar { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; padding: 12px 16px; background: linear-gradient(90deg, #ff9f1c, #ffbf3f); color: #2b1a00; font-weight: 700; font-size: 1.05rem; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,.15); }
+.offer-bar strong { color: #b00020; font-weight: 800; }
+.offer-tag { background: #b00020; color: #fff; padding: 2px 12px; border-radius: 999px; font-size: .95rem; animation: pulse 1.6s infinite; }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
