@@ -3,94 +3,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>متجري</title>
+<title>حلول المنصة - أولى وتانية ثانوي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="header">
-  <div class="container header-inner">
-    <a href="#" class="logo">🛍️ متجري</a>
-    <nav class="nav">
-      <a href="#products">المنتجات</a>
-      <a href="#about">عن المتجر</a>
-      <a href="#contact">تواصل معنا</a>
-    </nav>
-    <button class="cart-btn" id="openCart">🛒 السلة <span id="cartCount">0</span></button>
+<header class="hero">
+  <div class="container">
+    <h1>حلول المنصة 📚</h1>
+    <p>حلول كاملة لأولى وتانية ثانوي، بلغة بايثون أو جافا سكريبت</p>
   </div>
 </header>
 
-<section class="hero">
-  <div class="container">
-    <h1>كل اللي محتاجه في مكان واحد</h1>
-    <p>منتجات بجودة عالية وأسعار مناسبة، وتوصيل لحد باب البيت.</p>
-    <a href="#products" class="btn btn-primary">تسوق دلوقتي</a>
-  </div>
-</section>
+<main class="container main">
+  <section class="step" id="step-grade">
+    <h2><span class="num">1</span> اختار الصف</h2>
+    <div class="options">
+      <button class="option" data-field="grade" data-value="first">🎒 <span>الصف الأول الثانوي</span></button>
+      <button class="option" data-field="grade" data-value="second">🎓 <span>الصف الثاني الثانوي</span></button>
+    </div>
+  </section>
 
-<section id="products" class="container section">
-  <h2>المنتجات</h2>
-  <div class="toolbar">
-    <input type="search" id="search" placeholder="ابحث عن منتج...">
-    <div class="filters" id="filters"></div>
-  </div>
-  <div class="grid" id="productGrid"></div>
-  <p class="empty" id="noResults" hidden>مفيش منتجات مطابقة للبحث.</p>
-</section>
+  <section class="step" id="step-track" hidden>
+    <h2><span class="num">2</span> اختار النظام</h2>
+    <div class="options">
+      <button class="option" data-field="track" data-value="bac">📘 <span>بكالوريا</span></button>
+      <button class="option" data-field="track" data-value="general">📗 <span>عام</span></button>
+    </div>
+  </section>
 
-<section id="about" class="about">
-  <div class="container features">
-    <div class="feature"><span>🚚</span><h3>توصيل سريع</h3><p>خلال 2-4 أيام لكل المحافظات</p></div>
-    <div class="feature"><span>💵</span><h3>الدفع عند الاستلام</h3><p>ادفع لما الطلب يوصلك</p></div>
-    <div class="feature"><span>🔄</span><h3>استرجاع سهل</h3><p>خلال 14 يوم من الاستلام</p></div>
-  </div>
-</section>
+  <section class="step" id="step-lang" hidden>
+    <h2><span class="num" id="langNum">2</span> اختار اللغة</h2>
+    <div class="options">
+      <button class="option" data-field="lang" data-value="python">🐍 <span>بايثون Python</span></button>
+      <button class="option" data-field="lang" data-value="js">⚡ <span>جافا سكريبت JavaScript</span></button>
+    </div>
+  </section>
 
-<footer id="contact" class="footer">
-  <div class="container">
-    <p>📞 01000000000 &nbsp;|&nbsp; ✉️ info@mystore.com</p>
-    <p>© <span id="year"></span> متجري - جميع الحقوق محفوظة</p>
-  </div>
+  <section class="summary" id="summary" hidden>
+    <h2>ملخص طلبك</h2>
+    <ul id="summaryList"></ul>
+    <div class="price">السعر: <strong>30 ج.م</strong></div>
+    <a class="btn-whatsapp" id="whatsappBtn" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.23 9.43-9.44 9.43m8.03-17.46A11.27 11.27 0 0 0 12.04.72C5.79.72.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.6l6.01-1.58a11.3 11.3 0 0 0 5.43 1.38h.01c6.25 0 11.34-5.09 11.34-11.34 0-3.03-1.18-5.88-3.32-8.02"/></svg>
+      اطلب عبر الواتساب
+    </a>
+    <button class="reset" id="resetBtn">ابدأ من جديد</button>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>للتواصل: 01040127611</p>
 </footer>
-
-<div class="overlay" id="overlay"></div>
-<aside class="drawer" id="cartDrawer">
-  <div class="drawer-head">
-    <h3>سلة المشتريات</h3>
-    <button class="icon-btn" id="closeCart">✕</button>
-  </div>
-  <div class="drawer-body" id="cartItems"></div>
-  <div class="drawer-foot">
-    <div class="total-row"><span>الإجمالي:</span><strong id="cartTotal">0 ج.م</strong></div>
-    <button class="btn btn-primary full" id="checkoutBtn">إتمام الطلب</button>
-  </div>
-</aside>
-
-<div class="modal" id="checkoutModal" hidden>
-  <form class="modal-box" id="checkoutForm">
-    <button type="button" class="icon-btn close-modal" id="closeCheckout">✕</button>
-    <h3>بيانات التوصيل</h3>
-    <label>الاسم بالكامل<input name="name" required></label>
-    <label>رقم الموبايل<input name="phone" type="tel" pattern="01[0-9]{9}" title="رقم موبايل مصري من 11 رقم" required></label>
-    <label>المحافظة<input name="city" required></label>
-    <label>العنوان بالتفصيل<textarea name="address" rows="2" required></textarea></label>
-    <div class="total-row"><span>الإجمالي (شامل التوصيل 50 ج.م):</span><strong id="checkoutTotal"></strong></div>
-    <button class="btn btn-primary full" type="submit">تأكيد الطلب</button>
-  </form>
-</div>
-
-<div class="modal" id="successModal" hidden>
-  <div class="modal-box center">
-    <div class="big">✅</div>
-    <h3>تم استلام طلبك بنجاح!</h3>
-    <p id="orderMsg"></p>
-    <button class="btn btn-primary" id="closeSuccess">متابعة التسوق</button>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
-<script src="products.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

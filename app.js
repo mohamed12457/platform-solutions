@@ -1,119 +1,65 @@
-const SHIPPING = 50;
-const fmt = (n) => `${n.toLocaleString("ar-EG")} ج.م`;
+const PHONE = "201040127611";
+const PRICE = 30;
+const LABELS = {
+  grade: { first: "الصف الأول الثانوي", second: "الصف الثاني الثانوي" },
+  track: { bac: "بكالوريا", general: "عام" },
+  lang: { python: "بايثون Python", js: "جافا سكريبت JavaScript" },
+};
 const $ = (id) => document.getElementById(id);
 
-let cart = JSON.parse(localStorage.getItem("cart") || "{}");
-let activeCategory = "الكل";
+let state = JSON.parse(localStorage.getItem("order") || "{}");
 
-function saveCart() {
-  localStorage.setItem("cart", JSON.stringify(cart));
-  renderCart();
+function save() {
+  localStorage.setItem("order", JSON.stringify(state));
+  render();
 }
 
-function renderFilters() {
-  const cats = ["الكل", ...new Set(PRODUCTS.map((p) => p.category))];
-  $("filters").innerHTML = cats
-    .map((c) => `<button class="chip ${c === activeCategory ? "active" : ""}" data-cat="${c}">${c}</button>`)
-    .join("");
+function render() {
+  const needsTrack = state.grade === "second";
+  if (!needsTrack) delete state.track;
+
+  document.querySelectorAll(".option").forEach((b) => {
+    b.classList.toggle("selected", state[b.dataset.field] === b.dataset.value);
+  });
+
+  $("step-track").hidden = !needsTrack;
+  $("step-lang").hidden = !state.grade || (needsTrack && !state.track);
+  $("langNum").textContent = needsTrack ? "3" : "2";
+  if ($("step-lang").hidden) delete state.lang;
+
+  const done = state.grade && state.lang && (!needsTrack || state.track);
+  $("summary").hidden = !done;
+  if (!done) return;
+
+  const rows = [["الصف", LABELS.grade[state.grade]]];
+  if (needsTrack) rows.push(["النظام", LABELS.track[state.track]]);
+  rows.push(["اللغة", LABELS.lang[state.lang]]);
+
+  $("summaryList").innerHTML = rows.map(([k, v]) => `<li><span>${k}</span><strong>${v}</strong></li>`).join("");
+
+  const msg = [
+    "السلام عليكم، عايز أطلب حل المنصة:",
+    ...rows.map(([k, v]) => `${k}: ${v}`),
+    `السعر: ${PRICE} ج.م`,
+  ].join("\n");
+  $("whatsappBtn").href = `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
 }
 
-function renderProducts() {
-  const q = $("search").value.trim();
-  const list = PRODUCTS.filter(
-    (p) => (activeCategory === "الكل" || p.category === activeCategory) && p.name.includes(q)
-  );
-  $("noResults").hidden = list.length > 0;
-  $("productGrid").innerHTML = list
-    .map(
-      (p) => `
-    <div class="card">
-      ${p.oldPrice ? `<span class="badge">خصم ${Math.round((1 - p.price / p.oldPrice) * 100)}%</span>` : ""}
-      <img src="${p.image}" alt="${p.name}" loading="lazy">
-      <div class="card-body">
-        <small>${p.category}</small>
-        <h3>${p.name}</h3>
-        <div class="price">${fmt(p.price)} ${p.oldPrice ? `<del>${fmt(p.oldPrice)}</del>` : ""}</div>
-        <button class="btn btn-primary full" data-add="${p.id}">أضف للسلة</button>
-      </div>
-    </div>`
-    )
-    .join("");
-}
-
-function cartTotal() {
-  return Object.entries(cart).reduce((s, [id, qty]) => s + PRODUCTS.find((p) => p.id == id).price * qty, 0);
-}
-
-function renderCart() {
-  const entries = Object.entries(cart);
-  $("cartCount").textContent = entries.reduce((s, [, q]) => s + q, 0);
-  $("cartTotal").textContent = fmt(cartTotal());
-  $("checkoutBtn").disabled = entries.length === 0;
-  $("cartItems").innerHTML = entries.length
-    ? entries
-        .map(([id, qty]) => {
-          const p = PRODUCTS.find((x) => x.id == id);
-          return `
-      <div class="cart-item">
-        <img src="${p.image}" alt="">
-        <div class="ci-info">
-          <strong>${p.name}</strong>
-          <span>${fmt(p.price)}</span>
-          <div class="qty">
-            <button data-inc="${id}">+</button><span>${qty}</span><button data-dec="${id}">−</button>
-          </div>
-        </div>
-        <button class="icon-btn" data-remove="${id}">🗑️</button>
-      </div>`;
-        })
-        .join("")
-    : `<p class="empty">السلة فاضية</p>`;
-}
-
-function toast(msg) {
-  const t = $("toast");
-  t.textContent = msg;
-  t.classList.add("show");
-  clearTimeout(t._h);
-  t._h = setTimeout(() => t.classList.remove("show"), 1800);
-}
-
-const openCart = () => document.body.classList.add("cart-open");
-const closeCart = () => document.body.classList.remove("cart-open");
-
-document.addEventListener("click", (e) => {
-  const d = e.target.dataset;
-  if (d.cat) { activeCategory = d.cat; renderFilters(); renderProducts(); }
-  if (d.add) { cart[d.add] = (cart[d.add] || 0) + 1; saveCart(); toast("✔ اتضاف للسلة"); }
-  if (d.inc) { cart[d.inc]++; saveCart(); }
-  if (d.dec) { if (--cart[d.dec] <= 0) delete cart[d.dec]; saveCart(); }
-  if (d.remove) { delete cart[d.remove]; saveCart(); }
+document.querySelectorAll(".option").forEach((b) => {
+  b.addEventListener("click", () => {
+    state[b.dataset.field] = b.dataset.value;
+    save();
+    const next = [...document.querySelectorAll(".step:not([hidden]), .summary:not([hidden])")].find(
+      (el) => el.compareDocumentPosition(b.closest("section")) & Node.DOCUMENT_POSITION_PRECEDING
+    );
+    next?.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
 });
 
-$("search").addEventListener("input", renderProducts);
-$("openCart").onclick = openCart;
-$("closeCart").onclick = closeCart;
-$("overlay").onclick = closeCart;
-$("checkoutBtn").onclick = () => {
-  closeCart();
-  $("checkoutTotal").textContent = fmt(cartTotal() + SHIPPING);
-  $("checkoutModal").hidden = false;
-};
-$("closeCheckout").onclick = () => ($("checkoutModal").hidden = true);
-$("checkoutForm").onsubmit = (e) => {
-  e.preventDefault();
-  const data = Object.fromEntries(new FormData(e.target));
-  const orderNo = Math.floor(100000 + Math.random() * 900000);
-  $("orderMsg").textContent = `رقم الطلب: ${orderNo} — هنتواصل معاك على ${data.phone} لتأكيد الطلب.`;
-  $("checkoutModal").hidden = true;
-  $("successModal").hidden = false;
-  cart = {};
-  saveCart();
-  e.target.reset();
-};
-$("closeSuccess").onclick = () => ($("successModal").hidden = true);
-$("year").textContent = new Date().getFullYear();
+$("resetBtn").addEventListener("click", () => {
+  state = {};
+  save();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
 
-renderFilters();
-renderProducts();
-renderCart();
+render();
